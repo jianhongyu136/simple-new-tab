@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>极简新标签页 · 设置</title>
+  <link rel="icon" type="image/png" href="icons/icon48.png">
+  <link rel="stylesheet" href="shared/theme.css">
+  <style>
+    .options-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .version-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .brand-desc {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* Live browser tab-bar preview (hero) */
+    .preview-card {
+      background: var(--surface-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .preview-chrome-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      padding: 10px 14px 0;
+      background: var(--chrome-strip);
+    }
+
+    .window-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px 11px 2px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      opacity: 0.75;
+    }
+
+    .mock-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 9px 9px 0 0;
+      font-size: 12.5px;
+      max-width: 240px;
+      min-width: 130px;
+    }
+
+    .mock-tab.inactive {
+      color: var(--ink-muted);
+      max-width: 120px;
+      min-width: 90px;
+    }
+
+    .mock-tab.active {
+      background: var(--chrome-tab-active);
+      color: var(--ink-primary);
+      font-weight: 500;
+      box-shadow: 0 -1px 0 var(--border), 1px 0 0 var(--border), -1px 0 0 var(--border);
+    }
+
+    .mock-tab-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .mock-tab-close {
+      color: var(--ink-muted);
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .mock-tab-plus {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      font-size: 16px;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      background: var(--chrome-tab-active);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .preview-omnibox {
+      flex: 1;
+      min-width: 0;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      background: var(--chrome-omnibox);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .preview-omnibox-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      border-radius: 3px;
+      padding: 1px 3px;
+    }
+
+    .preview-omnibox-text.is-highlighted {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .preview-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface-panel);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .preview-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .preview-dot.warn {
+      background: var(--status-warn);
+    }
+
+    /* Settings groups */
+    .settings-group {
+      background: var(--surface-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .group-row {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .group-row:first-child {
+      border-top: 0;
+    }
+
+    .row-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .row-copy {
+      min-width: 0;
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .row-hint {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin: 3px 0 0;
+      line-height: 1.5;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-with-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-with-action .text-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .feedback-line {
+      font-size: 12.5px;
+      margin: 0;
+      min-height: 18px;
+      color: var(--ink-secondary);
+    }
+
+    .feedback-line.is-error {
+      color: var(--status-err);
+    }
+
+    .feedback-line.is-info {
+      color: var(--accent);
+    }
+
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-bar-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .preset-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-canvas);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .preset-chip.is-active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 500;
+    }
+
+    .sub-block {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sub-block[hidden],
+    .group-row[hidden],
+    .notice-banner[hidden] {
+      display: none;
+    }
+
+    .sync-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .link-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 20px;
+      padding: 4px 2px;
+    }
+
+    .save-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--status-ok);
+    }
+
+    .save-status.is-saving .save-dot {
+      background: var(--accent);
+    }
+
+    .save-status.is-error .save-dot {
+      background: var(--status-err);
+    }
+
+    .save-status.is-error {
+      color: var(--status-err);
+    }
+
+    @media (max-width: 600px) {
+      .options-shell {
+        padding: 20px 14px 48px;
+      }
+      .topbar,
+      .row-inline {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .mock-tab.inactive {
+        display: none;
+      }
+      .preview-meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="options-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon128.png" alt="" width="38" height="38">
+        <div>
+          <div class="brand-title">
+            <h1>极简新标签页</h1>
+            <span id="version-badge" class="version-tag">v2.0.0</span>
+          </div>
+          <p class="brand-desc">自定义新标签页跳转地址，并保持标签页标题干净统一。</p>
+        </div>
+      </div>
+      <button id="btn-test-tab" type="button" class="btn btn-primary">打开新标签页测试</button>
+    </header>
+
+    <!-- 实时标签栏效果预览 -->
+    <section class="preview-card" aria-label="标签栏效果实时预览">
+      <div class="preview-chrome-tabs">
+        <div class="window-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="mock-tab inactive" aria-hidden="true">
+          <span class="mock-tab-title">正在浏览的网页</span>
+        </div>
+        <div class="mock-tab active">
+          <img src="icons/icon128.png" alt="" width="14" height="14">
+          <span id="preview-tab-title" class="mock-tab-title">新建标签页</span>
+          <span class="mock-tab-close" aria-hidden="true">×</span>
+        </div>
+        <span class="mock-tab-plus" aria-hidden="true">+</span>
+      </div>
+
+      <div class="preview-toolbar">
+        <div class="preview-nav-icons" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M3 22v-6h6"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path></svg>
+        </div>
+        <div class="preview-omnibox">
+          <span id="preview-omnibox-text" class="preview-omnibox-text">尚未设置目标网址</span>
+        </div>
+      </div>
+
+      <div class="preview-meta">
+        <span class="preview-pill">
+          <span id="preview-dot" class="preview-dot"></span>
+          <span id="preview-summary">新标签页预览</span>
+        </span>
+        <span id="preview-note"></span>
+      </div>
+    </section>
+
+    <!-- 1. 打开方式与目标地址 -->
+    <section class="settings-group" aria-label="目标页面配置">
+      <div class="group-row">
+        <div class="row-inline">
+          <div class="row-copy">
+            <h2 class="row-title">新标签页打开方式</h2>
+            <p class="row-hint">选择跳转到自定义网址，或打开零干扰的纯净空白页。</p>
+          </div>
+          <div class="segmented" role="group" aria-label="打开方式">
+            <button type="button" class="segmented-btn" data-mode="url" aria-pressed="true">跳转指定网址</button>
+            <button type="button" class="segmented-btn" data-mode="blank" aria-pressed="false">纯净空白页</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="row-url-config" class="group-row">
+        <div class="field-stack">
+          <div class="row-copy">
+            <label class="row-title" for="url-input">目标网址</label>
+            <p class="row-hint">支持 <code>https://</code>、<code>http://</code>、<code>file://</code> 本地页面以及 <code>chrome://bookmarks</code> 等浏览器内部页。</p>
+          </div>
+
+          <div class="input-with-action">
+            <input
+              id="url-input"
+              class="text-input mono"
+              type="text"
+              inputmode="url"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="例如 https://ntp.msn.cn/edge/ntp"
+            >
+            <button id="btn-clear-url" type="button" class="btn">清空</button>
+          </div>
+
+          <p id="url-feedback" class="feedback-line" aria-live="polite"></p>
+
+          <div class="preset-bar">
+            <span class="preset-bar-label">常用预设</span>
+            <div id="preset-chips" class="preset-bar"></div>
+          </div>
+
+          <div id="file-warning" class="notice-banner warn" hidden>
+            <p>你设置了本地文件地址（<code>file://</code>），需要在浏览器扩展详情中开启「允许访问文件网址」才能正常跳转。</p>
+            <button id="btn-grant-file" type="button" class="btn">前往开启</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="row-blank-gear" class="group-row" hidden>
+        <div class="row-inline">
+          <div class="row-copy">
+            <h2 class="row-title">空白页右下角显示设置入口</h2>
+            <p class="row-hint">在纯净空白页右下角保留一枚半透明设置按钮，悬停时浮现，关闭后页面完全留白。</p>
+          </div>
+          <label class="switch" aria-label="空白页右下角显示设置入口">
+            <input id="toggle-blank-gear" type="checkbox">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 页签标题控制 -->
+    <section class="settings-group" aria-label="标签页标题设置">
+      <div class="group-row">
+        <div class="row-inline">
+          <div class="row-copy">
+            <h2 class="row-title">锁定标签页标题</h2>
+            <p class="row-hint">打开新标签页加载目标网站时，避免页签闪烁或直接显示原始 URL；当你从该页签跳转到其他页面后会自动恢复网页原标题。</p>
+          </div>
+          <label class="switch" aria-label="锁定标签页标题">
+            <input id="toggle-lock-title" type="checkbox">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div id="title-input-block" class="sub-block">
+          <div class="field-stack">
+            <label class="row-title" for="title-input">自定义页签标题</label>
+            <div class="input-with-action">
+              <input
+                id="title-input"
+                class="text-input"
+                type="text"
+                maxlength="40"
+                autocomplete="off"
+                placeholder="新建标签页"
+              >
+              <button id="btn-reset-title" type="button" class="btn">默认标题</button>
+            </div>
+            <p class="row-hint">注：浏览器内部页（如 <code>chrome://</code>、<code>edge://</code>）受浏览器安全限制，无法修改其页签标题。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 行为与外观 -->
+    <section class="settings-group" aria-label="行为与外观设置">
+      <div id="row-highlight" class="group-row">
+        <div class="row-inline">
+          <div class="row-copy">
+            <h2 class="row-title">打开时自动选中地址栏</h2>
+            <p class="row-hint">跳转完成后将焦点留在地址栏，方便直接键入网址或搜索词覆盖当前页。</p>
+          </div>
+          <label class="switch" aria-label="打开时自动选中地址栏">
+            <input id="toggle-highlight" type="checkbox">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="group-row">
+        <div class="row-inline">
+          <div class="row-copy">
+            <h2 class="row-title">界面外观主题</h2>
+            <p class="row-hint">同时应用于新标签页过渡背景、纯净空白页以及本设置页。</p>
+          </div>
+          <div class="segmented" role="group" aria-label="界面外观主题">
+            <button type="button" class="segmented-btn" data-theme="system" aria-pressed="true">跟随系统</button>
+            <button type="button" class="segmented-btn" data-theme="light" aria-pressed="false">浅色</button>
+            <button type="button" class="segmented-btn" data-theme="dark" aria-pressed="false">深色</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-row">
+        <div class="row-inline">
+          <div class="row-copy">
+            <h2 class="row-title">浏览器账号云同步</h2>
+            <p class="row-hint">开启后自动通过浏览器 Sync 同步你的新标签页配置至同账号设备。</p>
+          </div>
+          <div class="sync-actions">
+            <button id="btn-pull-sync" type="button" class="link-btn">拉取云端</button>
+            <label class="switch" aria-label="浏览器账号云同步">
+              <input id="toggle-sync" type="checkbox">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <div id="save-status" class="save-status" role="status" aria-live="polite">
+        <span class="save-dot"></span>
+        <span id="save-status-text">所有更改已自动保存</span>
+      </div>
+      <button id="btn-reset-all" type="button" class="btn btn-danger-text">恢复默认设置</button>
+    </footer>
+  </div>
+
+  <script src="shared/config.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

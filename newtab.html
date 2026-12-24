@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新建标签页</title>
+  <link rel="icon" type="image/png" href="icons/icon48.png">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="newtab.css">
+  <script src="shared/config.js"></script>
+  <script src="newtab.js"></script>
+</head>
+<body>
+  <!-- 首次使用 / 未配置网址时的引导面板 -->
+  <main id="view-setup" class="stage" hidden>
+    <section class="panel" aria-labelledby="setup-heading">
+      <header class="panel-head">
+        <img class="brand-icon" src="icons/icon128.png" alt="" width="36" height="36">
+        <div>
+          <h1 id="setup-heading">设置你的新标签页</h1>
+          <p class="subtitle">输入打开新标签页时要跳转的网址；跳转后页签标题将默认保持为「新建标签页」。</p>
+        </div>
+      </header>
+
+      <form id="setup-form" class="setup-form" novalidate>
+        <label class="field-label" for="setup-url">目标网址</label>
+        <div class="input-row">
+          <input
+            id="setup-url"
+            class="text-input mono"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="例如 https://ntp.msn.cn/edge/ntp 或 cn.bing.com"
+          >
+          <button type="submit" class="btn btn-primary">保存并前往</button>
+        </div>
+        <p id="setup-error" class="field-error" role="alert" hidden></p>
+
+        <div class="preset-row">
+          <span class="preset-label">常用预设</span>
+          <div id="setup-presets" class="preset-list"></div>
+        </div>
+      </form>
+
+      <footer class="panel-foot">
+        <button id="btn-use-blank" type="button" class="btn btn-ghost">改用纯净空白页</button>
+        <button id="btn-setup-options" type="button" class="btn">更多扩展设置</button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- 本地 file:// 权限提示面板 -->
+  <main id="view-permission" class="stage" hidden>
+    <section class="panel" aria-labelledby="perm-heading">
+      <header class="panel-head">
+        <img class="brand-icon" src="icons/icon128.png" alt="" width="36" height="36">
+        <div>
+          <h1 id="perm-heading">需要开启本地文件访问权限</h1>
+          <p class="subtitle">你配置的目标地址指向本地文件。请在浏览器扩展管理页中打开「允许访问文件网址」开关，之后刷新此页即可。</p>
+        </div>
+      </header>
+
+      <div class="file-url-box">
+        <code id="permission-url"></code>
+      </div>
+
+      <footer class="panel-foot">
+        <button id="btn-perm-options" type="button" class="btn">修改目标网址</button>
+        <button id="btn-grant-file" type="button" class="btn btn-primary">前往开启权限</button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- 纯净空白页模式下的低调设置入口 -->
+  <button
+    id="blank-gear"
+    class="blank-gear"
+    type="button"
+    title="新标签页设置"
+    aria-label="打开新标签页设置"
+    hidden
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+</body>
+</html>
